@@ -6,6 +6,7 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using WebApi.Dto;
 
 namespace WebApi.Controllers
 {
@@ -18,7 +19,7 @@ namespace WebApi.Controllers
         {
             _unitOfWork = unitOfWork;
         }
-        public IActionResult GetPopularDevelopers([FromQuery]int count)
+        public IActionResult GetPopularDevelopers([FromQuery] int count)
         {
             var popularDevelopers = _unitOfWork.Developers.GetPopularDevelopers(count);
             return Ok(popularDevelopers);
@@ -36,11 +37,35 @@ namespace WebApi.Controllers
             {
                 Name = "codewithmukesh"
             };
+
             _unitOfWork.Developers.Add(developer);
             _unitOfWork.Projects.Add(project);
             _unitOfWork.Complete();
             return Ok();
 
         }
+        [HttpGet]
+        public IActionResult GetDto()
+        {
+            var developer = new DeveloperDto { Followers = 100, Id = 1, Name = "John Doe" };
+            var project = new ProjectDto { Id = 1, Name = "Sample Project" };
+
+
+            //project=setAge(project, 25);
+            //developer= setAge(developer, 28);
+
+
+
+            var Bag = new List<object> { developer, project };
+           
+            return Ok(Bag);
+        }
+
+
+        //private object setAge(object item, int age)
+        //{
+        //    item.Age = age;
+        //    return item;
+        //}
     }
 }
